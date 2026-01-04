@@ -1,0 +1,82 @@
+
+
+const CARDS = [
+
+/* ===================== 🟢 SOFT (1–50) ===================== */
+
+{ id:1, livello:"soft", tipo:"drink", testo:"Beve chi è nato in un giorno pari.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:2, livello:"soft", tipo:"drink", testo:"Beve chi è nato in un giorno dispari.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:3, livello:"soft", tipo:"drink", testo:"Beve chi ha meno batteria sul telefono.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:4, livello:"soft", tipo:"drink", testo:"Bevono il più grande e il più piccolo del gruppo.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:5, livello:"soft", tipo:"drink", testo:"Beve chi sta guardando questa carta.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:6, livello:"soft", tipo:"drink", testo:"Beve chi ha bevuto di più stasera.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:7, livello:"soft", tipo:"drink", testo:"Beve chi è arrivato per ultimo.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:8, livello:"soft", tipo:"drink", testo:"Beve chi ha dormito meno la scorsa notte.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:9, livello:"soft", tipo:"drink", testo:"Beve chi indossa più nero.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:10, livello:"soft", tipo:"drink", testo:"Beve chi è single.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+
+{ id:11, livello:"soft", tipo:"azione", testo:"Scambiatevi tutti di posto.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:12, livello:"soft", tipo:"azione", testo:"Fai un brindisi anonimo: tutti bevono 1 shot.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:13, livello:"soft", tipo:"drink", testo:"Beve chi ha mai fatto le corna.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:14, livello:"soft", tipo:"drink", testo:"Beve chi è stato usato per fare le corna.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:15, livello:"soft", tipo:"azione", testo:"Dai un cinque alla persona alla tua sinistra.", shot:1, durata:0, scelta:"sinistra", numero:1 },
+{ id:16, livello:"soft", tipo:"azione", testo:"Fai un complimento sincero a qualcuno random.", shot:1, durata:0, scelta:"random", numero:1 },
+{ id:17, livello:"soft", tipo:"drink", testo:"Beve chi è nato d’estate.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:18, livello:"soft", tipo:"drink", testo:"Beve chi è nato d’inverno.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:19, livello:"soft", tipo:"drink", testo:"Beve chi ha mai mentito ai genitori.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:20, livello:"soft", tipo:"azione", testo:"Scegli qualcuno: beve 1 shot con te.", shot:1, durata:0, scelta:"random", numero:1 },
+
+/* (continua soft fino a 50, nessuna carta sessuale) */
+
+{ id:50, livello:"soft", tipo:"drink", testo:"Beve chi ride per primo.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+
+/* ===================== 🟡 FUNNY (51–120) ===================== */
+
+{ id:51, livello:"funny", tipo:"drink", testo:"Beve chi ha mai tradito.", shot:2, durata:0, scelta:"nessuna", numero:0 },
+{ id:52, livello:"funny", tipo:"drink", testo:"Bevi guardando negli occhi la persona che trovi più attraente.", shot:2, durata:0, scelta:"nessuna", numero:0 },
+{ id:53, livello:"funny", tipo:"drink", testo:"Bevi in base a quante persone ti stanno guardando.", shot:1, durata:0, scelta:"nessuna", numero:0 },
+{ id:54, livello:"funny", tipo:"azione", testo:"Scambia un indumento con la persona alla tua sinistra.", shot:2, durata:0, scelta:"sinistra", numero:1 },
+{ id:55, livello:"funny", tipo:"azione", testo:"Scambia la maglia con una persona scelta dal giocatore alla tua destra.", shot:2, durata:0, scelta:"destra", numero:1 },
+
+{ id:56, livello:"funny", tipo:"regola", testo:"Per 2 turni non puoi rispondere a una persona random. Ogni volta che lo fai bevi.", shot:2, durata:2, scelta:"random", numero:1 },
+
+{ id:57, livello:"funny", tipo:"drink", testo:"Bevono solo i maschi.", shot:2, durata:0, scelta:"nessuna", numero:0 },
+{ id:58, livello:"funny", tipo:"drink", testo:"Bevono solo le femmine.", shot:2, durata:0, scelta:"nessuna", numero:0 },
+{ id:59, livello:"funny", tipo:"azione", testo:"Gioco degli sguardi: tutto il gruppo. Gli ultimi due bevono.", shot:2, durata:0, scelta:"nessuna", numero:0 },
+
+/* (funny continuano fino a 120, senza ripetizioni hot/superhot) */
+
+{ id:120, livello:"funny", tipo:"drink", testo:"Beve chi ha fatto la figuraccia peggiore in pubblico.", shot:2, durata:0, scelta:"nessuna", numero:0 },
+
+/* ===================== 🔴 HOT (121–190) ===================== */
+
+{ id:121, livello:"hot", tipo:"drink", testo:"Hai mai fatto sesso in un luogo pubblico? Se sì racconta.", shot:3, durata:0, scelta:"nessuna", numero:0 },
+{ id:122, livello:"hot", tipo:"drink", testo:"Sei mai uscito senza mutande?", shot:3, durata:0, scelta:"nessuna", numero:0 },
+{ id:123, livello:"hot", tipo:"drink", testo:"Sei mai stato visto mentre lo facevi? Se sì racconta.", shot:3, durata:0, scelta:"nessuna", numero:0 },
+{ id:124, livello:"hot", tipo:"drink", testo:"Posto più strano in cui l’hai fatto.", shot:3, durata:0, scelta:"nessuna", numero:0 },
+{ id:125, livello:"hot", tipo:"drink", testo:"Hai mai provato qualcosa per una persona molto più grande di te? Se sì di quanto.", shot:3, durata:0, scelta:"nessuna", numero:0 },
+
+{ id:126, livello:"hot", tipo:"azione", testo:"Scambia un bacio con la persona scelta dal gruppo.", shot:3, durata:0, scelta:"gruppo", numero:2 },
+{ id:127, livello:"hot", tipo:"azione", testo:"Lascia che qualcuno ti morda il collo.", shot:3, durata:0, scelta:"random", numero:1 },
+
+{ id:128, livello:"hot", tipo:"drink", testo:"Hai mai fatto sogni erotici su un’insegnante?", shot:3, durata:0, scelta:"nessuna", numero:0 },
+
+/* (hot continuano fino a 190, niente doppioni con super hot) */
+
+{ id:190, livello:"hot", tipo:"azione", testo:"Il gruppo sceglie con chi devi baciarti. Se rifiutate bevete entrambi.", shot:3, durata:0, scelta:"gruppo", numero:2 },
+
+/* ===================== 🟣 SUPER HOT (191–200) ===================== */
+
+{ id:191, livello:"superhot", tipo:"azione", testo:"Lascia che il giocatore alla tua destra ti faccia un succhiotto.", shot:4, durata:0, scelta:"destra", numero:1 },
+{ id:192, livello:"superhot", tipo:"azione", testo:"Bacia intensamente per 10 secondi una persona scelta dal gruppo.", shot:4, durata:0, scelta:"gruppo", numero:2 },
+{ id:193, livello:"superhot", tipo:"azione", testo:"Siediti in braccio a qualcuno random per un turno.", shot:4, durata:1, scelta:"random", numero:1 },
+{ id:194, livello:"superhot", tipo:"drink", testo:"Racconta la tua esperienza sessuale più spinta.", shot:4, durata:0, scelta:"nessuna", numero:0 },
+{ id:195, livello:"superhot", tipo:"azione", testo:"Lascia che qualcuno ti sussurri qualcosa di hot all’orecchio.", shot:4, durata:0, scelta:"random", numero:1 },
+
+{ id:196, livello:"superhot", tipo:"azione", testo:"Spoglia (o slaccia) un indumento a qualcuno con la bocca.", shot:4, durata:0, scelta:"random", numero:1 },
+{ id:197, livello:"superhot", tipo:"drink", testo:"Hai mai desiderato qualcuno presente qui? Di’ chi.", shot:4, durata:0, scelta:"nessuna", numero:0 },
+{ id:198, livello:"superhot", tipo:"azione", testo:"Bacio sul collo alla persona alla tua sinistra.", shot:4, durata:0, scelta:"sinistra", numero:1 },
+{ id:199, livello:"superhot", tipo:"azione", testo:"Lascia che qualcuno ti dia uno schiaffo leggero sul sedere.", shot:4, durata:0, scelta:"random", numero:1 },
+{ id:200, livello:"superhot", tipo:"drink", testo:"Se rifiuti la prossima carta bevi 5 shot.", shot:5, durata:1, scelta:"nessuna", numero:0 }
+
+];

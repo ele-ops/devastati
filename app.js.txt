@@ -1,0 +1,132 @@
+
+
+let players = [];
+let currentIndex = 0;
+let mode = "names";
+let difficulty = "all";
+let activeRules = [];
+
+/* SCHERMATE */
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function goToMode() {
+  showScreen("screen-mode");
+}
+
+function setMode(m) {
+  mode = m;
+  showScreen("screen-players");
+}
+
+/* GIOCATORI */
+function addPlayer() {
+  const input = document.getElementById("playerInput");
+  if (!input.value) return;
+
+  players.push({ name: input.value, shots: 0 });
+  input.value = "";
+  renderPlayers();
+}
+
+function renderPlayers() {
+  const list = document.getElementById("playersList");
+  list.innerHTML = "";
+  players.forEach(p => {
+    const li = document.createElement("li");
+    li.innerText = p.name;
+    list.appendChild(li);
+  });
+}
+
+function shufflePlayers() {
+  players.sort(() => Math.random() - 0.5);
+  renderPlayers();
+}
+
+function goToDifficulty() {
+  showScreen("screen-difficulty");
+}
+
+function setDifficulty(d) {
+  difficulty = d;
+  showScreen("screen-game");
+  nextTurn();
+}
+
+/* UTILITÀ */
+function getRandomPlayer(exclude) {
+  let p;
+  do {
+    p = players[Math.floor(Math.random() * players.length)].name;
+  } while (p === exclude);
+  return p;
+}
+
+function getLeftPlayer() {
+  return players[(currentIndex - 1 + players.length) % players.length].name;
+}
+
+function getRightPlayer() {
+  return players[(currentIndex + 1) % players.length].name;
+}
+
+/* TURNO */
+function nextTurn() {
+  if (players.length === 0) return;
+
+  // aggiorna regole
+  activeRules.forEach(r => r.turni--);
+  activeRules = activeRules.filter(r => r.turni > 0);
+
+  document.getElementById("rules").innerText =
+    activeRules.map(r => `⏱ ${r.testo} (${r.turni})`).join("\n");
+
+  const player = players[currentIndex];
+  document.getElementById("turnTitle").innerText =
+    mode === "names" ? `Turno di ${player.name}` : "Tocca a te";
+
+  const validCards =
+    difficulty === "all"
+      ? CARDS
+      : CARDS.filter(c => c.livello === difficulty);
+
+  const card = validCards[Math.floor(Math.random() * validCards.length)];
+
+  let testo = card.testo;
+
+  if (card.scelta === "random") {
+    testo += " → " + getRandomPlayer(player.name);
+  }
+  if (card.scelta === "destra") {
+    testo += " → " + getRightPlayer();
+  }
+  if (card.scelta === "sinistra") {
+    testo += " → " + getLeftPlayer();
+  }
+  if (card.scelta === "gruppo" && card.numero === 2) {
+    let p1 = getRandomPlayer(player.name);
+    let p2;
+    do {
+      p2 = getRandomPlayer(player.name);
+    } while (p2 === p1);
+    testo += ` → ${p1} e ${p2}`;
+  }
+
+  const cardDiv = document.getElementById("card");
+  cardDiv.className = `card ${card.livello}`;
+  cardDiv.innerText = testo;
+
+  if (card.durata > 0) {
+    activeRules.push({ testo: card.testo, turni: card.durata });
+  }
+
+  currentIndex = (currentIndex + 1) % players.length;
+}
+
+/* SHOT */
+function confirmDrink() {
+  alert("🍻 Shot registrato!");
+}

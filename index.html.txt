@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEVASTATI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen">
+    <h1>🔥 DEVASTATI 🔥</h1>
+    <button onclick="goToMode()">INIZIA</button>
+  </section>
+
+  <!-- MODALITÀ -->
+  <section id="screen-mode" class="screen hidden">
+    <h2>Modalità di gioco</h2>
+    <button onclick="setMode('names')">Con nomi</button>
+    <button onclick="setMode('nonames')">Senza nomi</button>
+  </section>
+
+  <!-- INSERIMENTO GIOCATORI -->
+  <section id="screen-players" class="screen hidden">
+    <h2>Inserisci giocatori</h2>
+    <input id="playerInput" type="text" placeholder="Nome giocatore">
+    <button onclick="addPlayer()">➕ Aggiungi</button>
+    <ul id="playersList"></ul>
+    <button onclick="shufflePlayers()">🔀 Mischia ordine</button>
+    <button onclick="goToDifficulty()">CONTINUA</button>
+  </section>
+
+  <!-- DIFFICOLTÀ -->
+  <section id="screen-difficulty" class="screen hidden">
+    <h2>Scegli difficoltà</h2>
+    <button onclick="setDifficulty('soft')">🟢 Soft</button>
+    <button onclick="setDifficulty('funny')">🟡 Funny</button>
+    <button onclick="setDifficulty('hot')">🔴 Hot</button>
+    <button onclick="setDifficulty('superhot')">🟣 Super Hot</button>
+    <button onclick="setDifficulty('all')">🔀 Tutte</button>
+  </section>
+
+  <!-- GIOCO -->
+  <section id="screen-game" class="screen hidden">
+    <h2 id="turnTitle"></h2>
+
+    <div id="card" class="card"></div>
+
+    <div id="rulesBox">
+      <h3>📋 Regole attive</h3>
+      <div id="rules"></div>
+    </div>
+
+    <div id="controls">
+      <button onclick="confirmDrink()">🍻 Ho bevuto</button>
+      <button onclick="nextTurn()">➡ Prossima carta</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- FILE JS -->
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
